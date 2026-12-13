@@ -20,8 +20,6 @@ SUITE="${SUITE:-trixie}"
 ARCH="amd64"
 MIRROR="${MIRROR:-http://deb.debian.org/debian}"
 SECURITY="${SECURITY:-http://security.debian.org/debian-security}"
-USERNAME_="lonter"
-PASSWORD_="lonter"
 ISO_LABEL="LONTER_OS"
 ISO_NAME="lonter-os-$(date -u +%Y%m%d)-amd64.iso"
 
@@ -281,11 +279,23 @@ cp "$ISOBIN" "$ISODIR/isolinux/"
 MBR="$(find /usr/lib -name isohdpfx.bin 2>/dev/null | head -n1)"
 [ -n "$MBR" ] || die "isohdpfx.bin not found (install isolinux)"
 
-MODDIR="$(dirname "$(find /usr/lib -name vesamenu.c32 2>/dev/null | head -n1)")"
+MODDIR=""
+for d in /usr/lib/syslinux/modules/bios /usr/lib/syslinux/modules/bios64 \
+         /usr/lib/ISOLINUX /usr/lib/syslinux; do
+  if [ -f "$d/vesamenu.c32" ] && [ -f "$d/ldlinux.c32" ]; then
+    MODDIR="$d"
+    break
+  fi
+done
+if [ -z "$MODDIR" ]; then
+  MODDIR="$(dirname "$(find /usr/lib -path '*/bios/*' -name vesamenu.c32 2>/dev/null | head -n1)")"
+fi
+[ -n "$MODDIR" ] && [ -f "$MODDIR/ldlinux.c32" ] || die "syslinux BIOS modules not found"
 for m in ldlinux.c32 libutil.c32 vesamenu.c32 menu.c32 reboot.c32 poweroff.c32; do
   [ -f "$MODDIR/$m" ] && cp "$MODDIR/$m" "$ISODIR/isolinux/" || true
 done
-[ -f "$ISODIR/isolinux/vesamenu.c32" ] || die "vesamenu.c32 missing (install isolinux)"
+[ -f "$ISODIR/isolinux/ldlinux.c32" ] || die "ldlinux.c32 missing from ISO"
+[ -f "$ISODIR/isolinux/vesamenu.c32" ] || die "vesamenu.c32 missing from ISO"
 
 cp "$ROOT/iso/isolinux.cfg" "$ISODIR/isolinux/isolinux.cfg"
 cp "$ROOT/iso/README.txt"   "$ISODIR/README.txt" 2>/dev/null || true
