@@ -1,0 +1,112 @@
+# Lonter OS required packages (Debian trixie, amd64)
+# Live system + boot
+linux-image-amd64
+initramfs-tools
+live-boot
+live-boot-initramfs-tools
+systemd
+systemd-sysv
+dbus
+dbus-x11
+libpam-systemd
+polkitd
+locales
+console-setup
+keyboard-configuration
+tzdata
+sudo
+adduser
+
+# Core CLI / "full Linux terminal"
+bash-completion
+curl
+wget
+git
+ca-certificates
+nano
+vim-tiny
+less
+htop
+unzip
+zip
+p7zip-full
+file
+pciutils
+usbutils
+alsa-utils
+xdg-utils
+xdg-user-dirs
+
+# Xorg (QEMU / Limbo friendly drivers)
+xserver-xorg
+xserver-xorg-core
+xserver-xorg-input-all
+xserver-xorg-input-libinput
+xserver-xorg-video-vesa
+xserver-xorg-video-fbdev
+xserver-xorg-video-cirrus
+xserver-xorg-video-vmware
+xserver-xorg-video-qxl
+x11-xserver-utils
+shared-mime-info
+upower
+
+# XFCE desktop
+lightdm
+lightdm-gtk-greeter
+xfce4-session
+xfwm4
+xfce4-panel
+xfce4-settings
+xfce4-terminal
+thunar
+thunar-volman
+xfdesktop4
+xfce4-appfinder
+xfce4-power-manager
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-notifyd
+xfce4-clipman-plugin
+xfce4-whiskermenu-plugin
+
+# Network + web
+network-manager
+network-manager-gnome
+firefox-esr
+
+# Fonts + icons + Win11 theme fallback
+fonts-dejavu-core
+fonts-liberation
+fonts-noto-color-emoji
+hicolor-icon-theme
+adwaita-icon-theme
+papirus-icon-theme
+gtk2-engines-pixbuf
+
+# Boot animation
+plymouth
+plymouth-themes
+
+# Java (Minecraft)
+openjdk-21-jre
+
+# OpenGL / Minecraft runtime libs
+libgl1
+libgl1-mesa-dri
+mesa-utils
+libopenal1
+libx11-6
+libxext6
+libxrandr2
+libxcursor1
+libxi6
+libxxf86vm1
+
+# Desktop apps
+galculator
+ristretto
+mousepad
+engrampa
+atril
+synaptic

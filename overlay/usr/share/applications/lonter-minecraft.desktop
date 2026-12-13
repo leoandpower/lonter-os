@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Minecraft
+GenericName=Minecraft Java Edition
+Comment=Launch Minecraft with the launcher .jar in ~/Downloads
+Exec=/usr/local/bin/lonter-minecraft
+Icon=applications-games
+Terminal=true
+Categories=Game;AdventureGame;
+Keywords=minecraft;java;game;

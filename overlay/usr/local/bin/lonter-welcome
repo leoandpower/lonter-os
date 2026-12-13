@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Small terminal welcome screen.
+cat <<'EOF'
+ __         __  _   _ _____ _____ ____    ___  ____
+|  |   ___ |  \| | |_   _| ____|  _ \  / _ \/ ___|
+|  |  / _ \|   \ |   | | |  _| | |_) || | | \___ \
+|  |_| (_) | |\  |   | | | |___|  _ < | |_| |___) |
+|_____\___/|_| \_|   |_| |_____|_| \_\ \___/|____/
+
+  Lonter OS 1.0 "Aurora"  -  Debian live system
+
+  User      lonter        (password: lonter, sudo is passwordless)
+  Desktop   XFCE, Windows 11 style
+  Apps      Firefox, Thunar, Terminal, Software, Minecraft, Wine
+  Internet  NetworkManager - click the network icon in the panel
+
+  Useful commands
+    sudo apt update && sudo apt install <package>
+    neofetch is not installed; try: fastfetch (after apt install)
+    lonter-system-log      show this boot's kernel/system log
+    lonter-minecraft       launch Minecraft (needs a launcher .jar)
+
+  Wine runs many Windows .exe files:
+    wine /path/to/program.exe
+
+  This is a live image: changes are lost on reboot unless you use a
+  persistence partition (see README on the ISO).
+EOF
+printf '\nPress Enter to close...'
+read -r _

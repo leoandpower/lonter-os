@@ -1,0 +1,10 @@
+PRETTY_NAME="Lonter OS 1.0 (Aurora)"
+NAME="Lonter OS"
+VERSION_ID="1.0"
+VERSION="1.0 (Aurora)"
+VERSION_CODENAME=aurora
+ID=lonteros
+ID_LIKE=debian
+HOME_URL="https://lonter.os/"
+SUPPORT_URL="https://lonter.os/help"
+BUG_REPORT_URL="https://lonter.os/issues"

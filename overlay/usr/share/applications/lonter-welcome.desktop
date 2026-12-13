@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lonter Welcome
+Comment=What this system is and how to use it
+Exec=xfce4-terminal --title="Welcome to Lonter OS" -x /usr/local/bin/lonter-welcome
+Icon=help-about
+Terminal=false
+Categories=System;Documentation;
+Keywords=welcome;help;about;

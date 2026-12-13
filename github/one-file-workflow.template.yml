@@ -1,0 +1,64 @@
+name: Build Lonter OS ISO
+
+# Self-contained workflow: the entire Lonter OS source is embedded below as a
+# base64 tar.gz, so this ONE file is all you need in the repository.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Unpack Lonter OS source
+        run: |
+          mkdir -p /tmp/lonter-src
+          base64 -d > /tmp/lonter-src.tar.gz <<'__LONTER_B64__'
+          @@B64@@
+          __LONTER_B64__
+          tar -xzf /tmp/lonter-src.tar.gz -C /tmp/lonter-src
+          cp -a /tmp/lonter-src/lonter-os/. .
+          ls -la | head -n 30
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            debootstrap squashfs-tools xorriso isolinux syslinux-common \
+            syslinux-utils rsync curl git ca-certificates
+
+      - name: Build ISO
+        run: sudo ./build.sh
+
+      - name: Verify checksum
+        run: |
+          ls -lh dist/
+          ( cd dist && sha256sum -c ./*.sha256 )
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lonter-os-iso
+          path: |
+            dist/*.iso
+            dist/*.sha256
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Lonter OS build ${{ github.run_number }}
+          prerelease: true
+          files: |
+            dist/*.iso
+            dist/*.sha256
+          generate_release_notes: true

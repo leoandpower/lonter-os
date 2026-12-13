@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Launch Minecraft Java Edition.
+# Lonter OS does not ship a third-party launcher. Put TLauncher (or any
+# launcher .jar) in ~/Downloads and this finds it. Java 21 is preinstalled.
+set -u
+
+jar=""
+for d in "$HOME/Downloads" "$HOME/Desktop" "$HOME"; do
+  [ -d "$d" ] || continue
+  jar="$(find "$d" -maxdepth 2 -type f \
+          \( -iname '*tlauncher*.jar' -o -iname '*launcher*.jar' \) \
+          2>/dev/null | head -n1)"
+  [ -n "$jar" ] && break
+done
+
+if [ -z "$jar" ]; then
+  cat <<'EOF'
+Lonter OS - Minecraft Java Edition
+==================================
+
+No launcher .jar found.
+
+1. Download TLauncher (or Prism / the official launcher) on this system.
+2. Save the .jar into ~/Downloads
+3. Run "Minecraft" again from the menu, or:
+      java -jar ~/Downloads/TLauncher*.jar
+
+Java 21 is already installed:
+      java -version
+
+Heads-up: under Limbo X86 the CPU is emulated in software, so Minecraft will
+be very slow. For normal-speed Java Edition on Android, use a native
+launcher instead of an x86 emulator.
+EOF
+  printf '\nPress Enter to close...'
+  read -r _
+  exit 0
+fi
+
+echo "Launching: $jar"
+exec java -jar "$jar"

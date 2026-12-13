@@ -1,0 +1,43 @@
+-- Lonter OS Plymouth boot animation
+-- Minimal and defensive: only well-established script API calls.
+
+Window.SetBackgroundTopColor(0.016, 0.024, 0.055);
+Window.SetBackgroundBottomColor(0.043, 0.078, 0.16);
+
+local sw = Window.GetWidth();
+local sh = Window.GetHeight();
+
+local title = Image.Text("Lonter OS", 1.0, 1.0, 1.0, 1.0);
+local title_sprite = Sprite(title);
+title_sprite.SetX(sw / 2 - title.GetWidth() / 2);
+title_sprite.SetY(sh / 2 - title.GetHeight() / 2 - 40);
+
+local subtitle = Image.Text("Starting your system", 0.66, 0.78, 1.0, 0.9);
+local subtitle_sprite = Sprite(subtitle);
+subtitle_sprite.SetX(sw / 2 - subtitle.GetWidth() / 2);
+subtitle_sprite.SetY(sh / 2 + 6);
+
+local dots = {};
+for i = 0, 2 do
+  local sprite = Sprite(Image.Text(".", 1.0, 1.0, 1.0, 1.0));
+  sprite.SetX(sw / 2 + 88 + (i * 12));
+  sprite.SetY(sh / 2 + 8);
+  sprite.SetOpacity(0);
+  dots[i] = sprite;
+end
+
+local tick = 0;
+
+function refresh()
+  tick = tick + 1;
+  local phase = tick % 72;
+  for i = 0, 2 do
+    local on = 0;
+    if phase > ((i + 1) * 10) and phase < 58 then
+      on = 1;
+    end
+    dots[i].SetOpacity(on);
+  end
+end
+
+Plymouth.SetRefreshFunction(refresh);
