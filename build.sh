@@ -220,6 +220,11 @@ cat > /etc/hosts <<'EOF'
 ::1       localhost ip6-localhost ip6-loopback
 EOF
 
+groupadd -f sudo
+groupadd -f audio
+groupadd -f video
+groupadd -f plugdev
+groupadd -f netdev
 groupadd -f autologin
 groupadd -f nopasswdlogin
 id lonter >/dev/null 2>&1 || useradd -m -s /bin/bash \
