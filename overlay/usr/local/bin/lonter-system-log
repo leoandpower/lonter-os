@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Show this boot's log in a terminal.
+set -u
+if command -v journalctl >/dev/null 2>&1; then
+  journalctl -b --no-pager -n 3000 2>/dev/null || true
+fi
+echo
+echo "----- kernel ring buffer (tail) -----"
+dmesg 2>/dev/null | tail -n 200 || echo "(dmesg needs root; try: sudo dmesg)"
+echo
+printf 'Press Enter to close...'
+read -r _

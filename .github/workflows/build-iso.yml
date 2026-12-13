@@ -1,0 +1,76 @@
+name: Build Lonter OS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - "build.sh"
+      - "config/**"
+      - "overlay/**"
+      - "iso/**"
+      - ".github/workflows/build-iso.yml"
+
+concurrency:
+  group: lonter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            debootstrap squashfs-tools xorriso isolinux syslinux-common syslinux-utils \
+            rsync curl git ca-certificates
+
+      - name: Build ISO
+        run: sudo ./build.sh
+
+      - name: Inspect output
+        run: |
+          ls -lh dist/
+          ( cd dist && sha256sum -c ./*.sha256 )
+          echo "ISO size: $(du -h dist/*.iso | cut -f1)"
+
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: lonter-os-iso
+          path: |
+            dist/*.iso
+            dist/*.sha256
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: lonter-os-iso
+          path: dist
+
+      - name: Publish ISO release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Lonter OS build ${{ github.run_number }}
+          prerelease: true
+          files: |
+            dist/*.iso
+            dist/*.sha256
+          generate_release_notes: true

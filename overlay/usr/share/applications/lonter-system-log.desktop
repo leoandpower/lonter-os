@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Boot Log
+Comment=Show the kernel and system log from this boot
+Exec=xfce4-terminal --maximize --title="Lonter OS - Boot Log" -x /usr/local/bin/lonter-system-log
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;
+Keywords=log;dmesg;journal;boot;

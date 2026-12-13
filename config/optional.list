@@ -1,0 +1,14 @@
+# Best-effort packages. A failure here never stops the ISO build.
+wine
+wine64
+wine32:i386
+winetricks
+cabextract
+picom
+fonts-inter
+pkexec
+gvfs
+gvfs-backends
+udisks2
+wpasupplicant
+accountsservice

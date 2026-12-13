@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# One-time per-user setup: wallpaper + theme detection. Safe to re-run.
+set -u
+
+MARK="$HOME/.config/lonter/.first-login-done"
+[ -e "$MARK" ] && exit 0
+mkdir -p "$(dirname "$MARK")"
+
+WALL="/usr/share/backgrounds/lonter/wallpaper.svg"
+
+# Wallpaper on every monitor/workspace that xfdesktop knows about.
+if command -v xfconf-query >/dev/null 2>&1; then
+  props="$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)"
+  if [ -n "$props" ]; then
+    while IFS= read -r p; do
+      [ -n "$p" ] && xfconf-query -c xfce4-desktop -p "$p" -s "$WALL" || true
+    done <<< "$props"
+  else
+    xfconf-query -c xfce4-desktop \
+      -p /backdrop/screen0/monitor0/workspace0/last-image \
+      -n -t string -s "$WALL" 2>/dev/null || true
+  fi
+
+  # Only use the Win11 GTK theme if the build actually fetched it.
+  if [ -d /usr/share/themes/Win11/gtk-3.0 ]; then
+    xfconf-query -c xsettings -p /Net/ThemeName -s Win11 2>/dev/null || true
+    xfconf-query -c xfwm4     -p /general/theme   -s Win11 2>/dev/null || true
+  fi
+
+  if [ -f /usr/share/icons/Win11/index.theme ]; then
+    xfconf-query -c xsettings -p /Net/IconThemeName -s Win11 2>/dev/null || true
+  fi
+fi
+
+touch "$MARK"

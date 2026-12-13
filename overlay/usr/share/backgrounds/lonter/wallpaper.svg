@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="78%">
+      <stop offset="0%" stop-color="#13233f"/>
+      <stop offset="52%" stop-color="#0a1124"/>
+      <stop offset="100%" stop-color="#03050b"/>
+    </radialGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+
+  <g filter="url(#soft)" opacity="0.9">
+    <ellipse cx="960" cy="520" rx="430" ry="120" fill="url(#blue)"
+             transform="rotate(-24 960 520)"/>
+    <ellipse cx="960" cy="520" rx="430" ry="120" fill="url(#violet)"
+             transform="rotate(24 960 520)"/>
+    <ellipse cx="960" cy="520" rx="430" ry="120" fill="url(#deep)"
+             transform="rotate(68 960 520)"/>
+    <ellipse cx="960" cy="520" rx="430" ry="120" fill="url(#blue)"
+             transform="rotate(-68 960 520)"/>
+  </g>
+
+  <g filter="url(#glow)" opacity="0.55">
+    <ellipse cx="960" cy="520" rx="300" ry="70" fill="url(#blue)"
+             transform="rotate(-24 960 520)"/>
+    <ellipse cx="960" cy="520" rx="300" ry="70" fill="url(#violet)"
+             transform="rotate(24 960 520)"/>
+    <ellipse cx="960" cy="520" rx="300" ry="70" fill="url(#deep)"
+             transform="rotate(68 960 520)"/>
+  </g>
+
+  <g fill="none" stroke="#93c5fd" stroke-opacity="0.18">
+    <circle cx="960" cy="520" r="230"/>
+    <circle cx="960" cy="520" r="300"/>
+    <circle cx="960" cy="520" r="380"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+
+  <g transform="translate(96 916)" opacity="0.9">
+    <rect x="0" y="0" width="46" height="46" rx="12" fill="url(#blue)"/>
+    <path d="M16 12 V34 H33" fill="none" stroke="#ffffff" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="62" y="30" font-family="DejaVu Sans, sans-serif" font-size="22"
+          fill="#e5edff">Lonter OS</text>
+  </g>
+</svg>
