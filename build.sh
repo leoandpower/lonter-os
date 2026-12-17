@@ -291,11 +291,18 @@ if [ -z "$MODDIR" ]; then
   MODDIR="$(dirname "$(find /usr/lib -path '*/bios/*' -name vesamenu.c32 2>/dev/null | head -n1)")"
 fi
 [ -n "$MODDIR" ] && [ -f "$MODDIR/ldlinux.c32" ] || die "syslinux BIOS modules not found"
-for m in ldlinux.c32 libutil.c32 vesamenu.c32 menu.c32 reboot.c32 poweroff.c32; do
-  [ -f "$MODDIR/$m" ] && cp "$MODDIR/$m" "$ISODIR/isolinux/" || true
+# vesamenu.c32 has DT_NEEDED on libutil.c32 and libcom32.c32; missing any of
+# them makes isolinux print "Failed to load libcom32.c32" and drop to boot:.
+for m in ldlinux.c32 libcom32.c32 libutil.c32 vesamenu.c32; do
+  [ -f "$MODDIR/$m" ] || die "required syslinux BIOS module missing: $m (in $MODDIR)"
+  cp "$MODDIR/$m" "$ISODIR/isolinux/"
 done
-[ -f "$ISODIR/isolinux/ldlinux.c32" ] || die "ldlinux.c32 missing from ISO"
-[ -f "$ISODIR/isolinux/vesamenu.c32" ] || die "vesamenu.c32 missing from ISO"
+for m in menu.c32 reboot.c32 poweroff.c32; do
+  [ -f "$MODDIR/$m" ] && cp "$MODDIR/$m" "$ISODIR/isolinux/" || warn "optional syslinux module missing: $m"
+done
+for m in ldlinux.c32 libcom32.c32 libutil.c32 vesamenu.c32; do
+  [ -f "$ISODIR/isolinux/$m" ] || die "$m missing from ISO"
+done
 
 cp "$ROOT/iso/isolinux.cfg" "$ISODIR/isolinux/isolinux.cfg"
 cp "$ROOT/iso/README.txt"   "$ISODIR/README.txt" 2>/dev/null || true

@@ -54,7 +54,8 @@ fi
 AUTH=(-H "Authorization: Bearer $TOKEN" \
       -H "Accept: application/vnd.github+json" \
       -H "X-GitHub-Api-Version: 2022-11-28")
-api() { curl -fsS "${AUTH[@]}" "$@"; }
+api() { curl -fsS --retry 5 --retry-all-errors --retry-delay 3 \
+             --connect-timeout 20 --max-time 90 "${AUTH[@]}" "$@"; }
 jget() { python3 -c 'import json,sys
 d=json.load(sys.stdin)
 for k in sys.argv[1].split("."):
@@ -89,8 +90,12 @@ git add -A
 git -c user.name="Lonter Builder" -c user.email="lonter@localhost" \
     commit -qm "Lonter OS 1.0 Aurora source"
 git remote add origin "https://x-access-token:$TOKEN@github.com/$USER/$REPO_NAME.git"
-say "pushing source (~250 KB)"
-git push -q --force -u origin main || die "git push failed (token needs repo + workflow scopes)"
+for attempt in 1 2 3 4; do
+  say "pushing source (~250 KB), attempt $attempt"
+  if git push -q --force -u origin main; then PUSHED=1; break; fi
+  sleep 5
+done
+[ "${PUSHED:-0}" = "1" ] || die "git push failed (token needs repo + workflow scopes)"
 SHA="$(git rev-parse HEAD)"
 say "pushed commit ${SHA:0:10}"
 

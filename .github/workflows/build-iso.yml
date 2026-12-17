@@ -40,6 +40,14 @@ jobs:
           ls -lh dist/
           ( cd dist && sha256sum -c ./*.sha256 )
           echo "ISO size: $(du -h dist/*.iso | cut -f1)"
+          ISO="$(ls dist/*.iso | head -n1)"
+          for f in isolinux/isolinux.bin isolinux/ldlinux.c32 isolinux/libcom32.c32 \
+                   isolinux/libutil.c32 isolinux/vesamenu.c32 isolinux/isolinux.cfg \
+                   live/vmlinuz live/initrd.img live/filesystem.squashfs; do
+            xorriso -indev "$ISO" -find "/$f" 2>/dev/null | grep -q "/$f" \
+              || { echo "MISSING from ISO: /$f"; exit 1; }
+          done
+          echo "ISO boot files verified"
 
       - name: Upload ISO
         uses: actions/upload-artifact@v4
